@@ -1,0 +1,177 @@
+<section class="auth-section">
+  <div class="auth-bg-decoration">
+    <div class="circle circle-1"></div>
+    <div class="circle circle-2"></div>
+    <div class="circle circle-3"></div>
+  </div>
+
+  <div class="container position-relative z-1">
+    <div class="row justify-content-center">
+      <div class="col-lg-5 col-md-7">
+        <div class="auth-card">
+          <div class="auth-header text-center mb-4">
+            <div class="auth-icon">
+              <i class="fas fa-user-plus fa-3x text-primary"></i>
+            </div>
+            <h2 class="fw-bold mt-3">Crear Cuenta</h2>
+            <p class="text-muted mb-0">Únete a TechSolutions hoy</p>
+          </div>
+
+          <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+            <div class="mb-3">
+              <label for="nombre" class="form-label fw-semibold">Nombre completo</label>
+              <div class="input-group">
+                <span class="input-group-text bg-light border-end-0"
+                  ><i class="fas fa-user text-muted"></i
+                ></span>
+                <input
+                  id="nombre"
+                  type="text"
+                  class="form-control border-start-0"
+                  formControlName="nombre"
+                  placeholder="Tu nombre"
+                  [class.is-invalid]="
+                    registerForm.get('nombre')?.invalid && registerForm.get('nombre')?.touched
+                  "
+                />
+              </div>
+              <div
+                class="invalid-feedback"
+                *ngIf="
+                  registerForm.get('nombre')?.errors?.['required'] &&
+                  registerForm.get('nombre')?.touched
+                "
+              >
+                El nombre es obligatorio.
+              </div>
+              <div
+                class="invalid-feedback"
+                *ngIf="
+                  registerForm.get('nombre')?.errors?.['minlength'] &&
+                  registerForm.get('nombre')?.touched
+                "
+              >
+                Mínimo 3 caracteres.
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="email" class="form-label fw-semibold">Email</label>
+              <div class="input-group">
+                <span class="input-group-text bg-light border-end-0"
+                  ><i class="fas fa-envelope text-muted"></i
+                ></span>
+                <input
+                  id="email"
+                  type="email"
+                  class="form-control border-start-0"
+                  formControlName="email"
+                  placeholder="tu@email.com"
+                  [class.is-invalid]="
+                    registerForm.get('email')?.invalid && registerForm.get('email')?.touched
+                  "
+                />
+              </div>
+              <div
+                class="invalid-feedback"
+                *ngIf="
+                  registerForm.get('email')?.errors?.['required'] &&
+                  registerForm.get('email')?.touched
+                "
+              >
+                El email es obligatorio.
+              </div>
+              <div
+                class="invalid-feedback"
+                *ngIf="
+                  registerForm.get('email')?.errors?.['email'] && registerForm.get('email')?.touched
+                "
+              >
+                Introduce un email válido.
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="password" class="form-label fw-semibold">Contraseña</label>
+              <div class="input-group">
+                <span class="input-group-text bg-light border-end-0"
+                  ><i class="fas fa-lock text-muted"></i
+                ></span>
+                <input
+                  id="password"
+                  type="password"
+                  class="form-control border-start-0"
+                  formControlName="password"
+                  placeholder="******"
+                  [class.is-invalid]="
+                    registerForm.get('password')?.invalid && registerForm.get('password')?.touched
+                  "
+                />
+              </div>
+              <div
+                class="invalid-feedback"
+                *ngIf="
+                  registerForm.get('password')?.errors?.['required'] &&
+                  registerForm.get('password')?.touched
+                "
+              >
+                La contraseña es obligatoria.
+              </div>
+              <div
+                class="invalid-feedback"
+                *ngIf="
+                  registerForm.get('password')?.errors?.['minlength'] &&
+                  registerForm.get('password')?.touched
+                "
+              >
+                Mínimo 6 caracteres.
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label for="confirmPassword" class="form-label fw-semibold"
+                >Confirmar contraseña</label
+              >
+              <div class="input-group">
+                <span class="input-group-text bg-light border-end-0"
+                  ><i class="fas fa-lock text-muted"></i
+                ></span>
+                <input
+                  id="confirmPassword"
+                  type="password"
+                  class="form-control border-start-0"
+                  formControlName="confirmPassword"
+                  placeholder="******"
+                  [class.is-invalid]="
+                    registerForm.get('confirmPassword')?.invalid &&
+                    registerForm.get('confirmPassword')?.touched
+                  "
+                />
+              </div>
+              <div
+                class="invalid-feedback"
+                *ngIf="
+                  registerForm.get('confirmPassword')?.errors?.['required'] &&
+                  registerForm.get('confirmPassword')?.touched
+                "
+              >
+                Confirma tu contraseña.
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 btn-lg shadow-sm">
+              <i class="fas fa-user-plus me-2"></i>Registrarse
+            </button>
+          </form>
+
+          <div class="auth-footer text-center mt-4">
+            <p class="mb-0">
+              ¿Ya tienes cuenta?
+              <a routerLink="/login" class="text-primary fw-semibold">Inicia sesión</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

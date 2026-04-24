@@ -1,0 +1,56 @@
+<section class="detail-section py-5" *ngIf="producto">
+  <div class="container">
+    <div class="row g-5">
+      <!-- Columna imagen -->
+      <div class="col-md-6">
+        <div class="card border-0 shadow-sm">
+          <img
+            [src]="producto.imagen"
+            class="card-img-top"
+            [alt]="producto.nombre"
+            [title]="producto.nombre"
+            (error)="onImageError()"
+          />
+        </div>
+      </div>
+
+      <!-- Columna info -->
+      <div class="col-md-6 d-flex flex-column justify-content-center">
+        <span class="badge bg-secondary mb-2 align-self-start">{{ producto.categoria }}</span>
+        <h1 class="fw-bold mb-3">{{ producto.nombre }}</h1>
+        <p class="text-muted fs-5 mb-4">{{ producto.descripcion }}</p>
+        <h3 class="text-primary fw-bold mb-4">{{ producto.precio | currency: 'EUR' }}</h3>
+
+        <div class="d-flex align-items-center gap-3 mb-4">
+          <label class="fw-bold">Cantidad:</label>
+          <input
+            type="number"
+            class="form-control w-auto"
+            style="max-width: 80px"
+            [(ngModel)]="cantidad"
+            min="1"
+            value="1"
+            aria-label="Cantidad"
+            title="Cantidad"
+          />
+        </div>
+
+        <div class="d-flex gap-3">
+          <button class="btn btn-primary btn-lg" (click)="addToCart()">
+            <i class="fas fa-cart-plus me-2"></i>Añadir al carrito
+          </button>
+          <a routerLink="/catalogo" class="btn btn-outline-secondary btn-lg">
+            Volver al catálogo
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5 text-center" *ngIf="!producto">
+  <div class="container">
+    <h2 class="fw-bold">Producto no encontrado</h2>
+    <a routerLink="/catalogo" class="btn btn-primary mt-3">Ver catálogo</a>
+  </div>
+</section>

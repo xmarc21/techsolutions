@@ -1,0 +1,28 @@
+.services-hero {
+  background:
+    linear-gradient(135deg, rgba(15, 23, 42, 0.88), rgba(29, 78, 216, 0.88)),
+    url('https://images.unsplash.com/photo-1557804506-669a67965ba0?w=1920&q=80');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  border-radius: 0 0 30px 30px;
+}
+
+.services-section {
+  background: #ffffff;
+  min-height: 100vh;
+}
+
+.service-card {
+  background: #f8fafc;
+  border-radius: 16px;
+  padding: 2rem;
+  border: 1px solid #e5e7eb;
+  transition: 0.3s;
+  height: 100%;
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}

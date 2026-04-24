@@ -1,0 +1,33 @@
+<section class="services-hero text-white py-5">
+  <div class="container py-5 text-center">
+    <h1 class="display-3 fw-bold animate-fadeInUp">Nuestros Servicios</h1>
+    <p class="lead text-white-50 animate-fadeInUp animate-delay-1">
+      Soluciones tecnológicas profesionales para particulares y empresas
+    </p>
+  </div>
+</section>
+
+<section class="services-section py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold">¿Qué ofrecemos?</h2>
+      <p class="text-muted">Especialistas en reparación y soporte técnico</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3" *ngFor="let servicio of servicios">
+        <div class="service-card h-100 text-center">
+          <i class="fas {{ servicio.icono }} fa-2x text-primary mb-3"></i>
+
+          <h4 class="fw-bold mb-3">
+            {{ servicio.titulo }}
+          </h4>
+
+          <p class="text-muted mb-0">
+            {{ servicio.descripcion }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,123 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+/* ===== BASE ===== */
+body {
+  margin: 0;
+  font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+  background-color: #f4f6fb;
+  color: #1f2937;
+}
+
+/* ===== ANIMACIONES GLOBALES ===== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 0.8s ease-out both;
+}
+
+.animate-delay-1 {
+  animation-delay: 0.15s;
+}
+.animate-delay-2 {
+  animation-delay: 0.3s;
+}
+.animate-delay-3 {
+  animation-delay: 0.5s;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  background: #0f172a !important;
+}
+
+/* ===== TITULOS ===== */
+h1,
+h2,
+h3,
+h4 {
+  color: #0f172a;
+}
+
+/* Títulos con gradiente llamativos */
+.title-gradient {
+  background: linear-gradient(135deg, #1e3a8a, #2563eb, #3b82f6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 800;
+}
+
+.title-shine {
+  background: linear-gradient(90deg, #0f172a 20%, #2563eb 50%, #0f172a 80%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shine 3s linear infinite;
+}
+
+.title-glow {
+  text-shadow:
+    0 0 20px rgba(37, 99, 235, 0.3),
+    0 0 40px rgba(37, 99, 235, 0.1);
+}
+
+@keyframes shine {
+  to {
+    background-position: 200% center;
+  }
+}
+
+/* Animación de entrada suave */
+.animate-entry {
+  animation: fadeInUp 0.8s ease-out both;
+}
+
+.animate-entry-delay-1 {
+  animation: fadeInUp 0.8s ease-out 0.15s both;
+}
+
+.animate-entry-delay-2 {
+  animation: fadeInUp 0.8s ease-out 0.3s both;
+}
+
+.animate-entry-delay-3 {
+  animation: fadeInUp 0.8s ease-out 0.5s both;
+}
+
+/* ===== BOTONES PRO ===== */
+.btn-primary {
+  background-color: #2563eb;
+  border: none;
+  border-radius: 10px;
+}
+
+.btn-primary:hover {
+  background-color: #1d4ed8;
+}
+
+/* ===== CARDS GLOBALES ===== */
+.card {
+  border: none;
+  border-radius: 16px;
+  transition: all 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* ===== SECCIONES ===== */
+section {
+  padding: 60px 0;
+}

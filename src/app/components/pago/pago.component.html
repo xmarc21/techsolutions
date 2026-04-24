@@ -1,0 +1,183 @@
+<section class="pago-section py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h1 class="fw-bold">Finalizar Compra</h1>
+      <p class="text-muted">Revisa tu pedido y completa los datos de pago</p>
+    </div>
+
+    <!-- Éxito -->
+    <div class="alert alert-success text-center" *ngIf="pagoExitoso">
+      <h4 class="alert-heading">
+        <i class="fas fa-check-circle me-2"></i>¡Pago realizado con éxito!
+      </h4>
+      <p>Gracias por tu compra. Recibirás un correo con los detalles.</p>
+      <a routerLink="/catalogo" class="btn btn-primary">Seguir comprando</a>
+    </div>
+
+    <div class="row g-5" *ngIf="!pagoExitoso">
+      <!-- Tabla carrito -->
+      <div class="col-lg-5">
+        <div class="card shadow-sm p-4">
+          <h4 class="fw-bold mb-3">Resumen del pedido</h4>
+
+          <div *ngIf="cartItems.length === 0" class="text-center text-muted py-4">
+            <i class="fas fa-shopping-cart fa-2x mb-2"></i>
+            <p>Tu carrito está vacío</p>
+            <a routerLink="/catalogo" class="btn btn-outline-primary btn-sm">Ver catálogo</a>
+          </div>
+
+          <table class="table" *ngIf="cartItems.length > 0">
+            <thead>
+              <tr>
+                <th>Producto</th>
+                <th class="text-center">Cant.</th>
+                <th class="text-end">Subtotal</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of cartItems">
+                <td>{{ item.producto.nombre }}</td>
+                <td class="text-center">{{ item.cantidad }}</td>
+                <td class="text-end">
+                  {{ item.producto.precio * item.cantidad | currency: 'EUR' }}
+                </td>
+                <td class="text-end">
+                  <button
+                    class="btn btn-sm btn-danger"
+                    (click)="removeItem(item.producto.id)"
+                    title="Eliminar producto"
+                  >
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr class="fw-bold">
+                <td colspan="2">Total</td>
+                <td class="text-end text-primary">{{ total | currency: 'EUR' }}</td>
+                <td></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+
+      <!-- Formulario pago -->
+      <div class="col-lg-7">
+        <div class="card shadow-sm p-4">
+          <h4 class="fw-bold mb-3">Datos de pago</h4>
+
+          <form [formGroup]="pagoForm" (ngSubmit)="onSubmit()">
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label">Titular de la tarjeta</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="titular"
+                  placeholder="Nombre completo"
+                  [class.is-invalid]="
+                    pagoForm.get('titular')?.invalid && pagoForm.get('titular')?.touched
+                  "
+                />
+                <div class="invalid-feedback">Introduce el nombre del titular.</div>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label">Número de tarjeta</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="numeroTarjeta"
+                  placeholder="1234 5678 9012 3456"
+                  [class.is-invalid]="
+                    pagoForm.get('numeroTarjeta')?.invalid && pagoForm.get('numeroTarjeta')?.touched
+                  "
+                />
+                <div class="invalid-feedback">Introduce 16 dígitos numéricos.</div>
+              </div>
+
+              <div class="col-6">
+                <label class="form-label">Fecha exp. (MM/AA)</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="fechaExp"
+                  placeholder="12/25"
+                  [class.is-invalid]="
+                    pagoForm.get('fechaExp')?.invalid && pagoForm.get('fechaExp')?.touched
+                  "
+                />
+                <div class="invalid-feedback">Formato MM/AA.</div>
+              </div>
+
+              <div class="col-6">
+                <label class="form-label">CVV</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="cvv"
+                  placeholder="123"
+                  [class.is-invalid]="pagoForm.get('cvv')?.invalid && pagoForm.get('cvv')?.touched"
+                />
+                <div class="invalid-feedback">3 dígitos numéricos.</div>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label">Dirección</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="direccion"
+                  placeholder="Calle, número, piso"
+                  [class.is-invalid]="
+                    pagoForm.get('direccion')?.invalid && pagoForm.get('direccion')?.touched
+                  "
+                />
+                <div class="invalid-feedback">La dirección es obligatoria.</div>
+              </div>
+
+              <div class="col-6">
+                <label class="form-label">Ciudad</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="ciudad"
+                  placeholder="Ciudad"
+                  [class.is-invalid]="
+                    pagoForm.get('ciudad')?.invalid && pagoForm.get('ciudad')?.touched
+                  "
+                />
+                <div class="invalid-feedback">La ciudad es obligatoria.</div>
+              </div>
+
+              <div class="col-6">
+                <label class="form-label">Código Postal</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="codigoPostal"
+                  placeholder="28001"
+                  [class.is-invalid]="
+                    pagoForm.get('codigoPostal')?.invalid && pagoForm.get('codigoPostal')?.touched
+                  "
+                />
+                <div class="invalid-feedback">5 dígitos numéricos.</div>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              class="btn btn-primary w-100 mt-4"
+              [disabled]="cartItems.length === 0"
+            >
+              <i class="fas fa-lock me-2"></i>Pagar {{ total | currency: 'EUR' }}
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,252 @@
+﻿<section class="contact-hero text-white py-5">
+  <div class="container py-4 text-center">
+    <h1 class="display-4 fw-bold animate-fadeInUp">Contacto</h1>
+    <p class="lead text-white-50 animate-fadeInUp animate-delay-1">
+      Estamos aquí para ayudarte. Escríbenos o visítanos.
+    </p>
+    <div class="hero-line animate-fadeInUp animate-delay-2"></div>
+  </div>
+</section>
+
+<section class="contact-main py-5">
+  <div class="container">
+    <div class="row g-4">
+      <!-- Info Column -->
+      <div class="col-lg-5">
+        <div class="contact-info-card h-100">
+          <h3 class="fw-bold mb-4">Información de Contacto</h3>
+
+          <div class="info-item d-flex align-items-start mb-4">
+            <div class="info-icon">
+              <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <div>
+              <h6 class="fw-bold mb-1">Dirección</h6>
+              <p class="text-muted mb-0">Calle Tecnología 123, Madrid</p>
+            </div>
+          </div>
+
+          <div class="info-item d-flex align-items-start mb-4">
+            <div class="info-icon">
+              <i class="fas fa-phone-alt"></i>
+            </div>
+            <div>
+              <h6 class="fw-bold mb-1">Teléfono</h6>
+              <p class="text-muted mb-0">+34 600 123 456</p>
+            </div>
+          </div>
+
+          <div class="info-item d-flex align-items-start mb-4">
+            <div class="info-icon">
+              <i class="fas fa-envelope"></i>
+            </div>
+            <div>
+              <h6 class="fw-bold mb-1">Email</h6>
+              <p class="text-muted mb-0">info@techsolutions.com</p>
+            </div>
+          </div>
+
+          <div class="info-item d-flex align-items-start mb-4">
+            <div class="info-icon">
+              <i class="fas fa-clock"></i>
+            </div>
+            <div>
+              <h6 class="fw-bold mb-1">Horario</h6>
+              <p class="text-muted mb-0">Lun - Vie: 9:00 - 20:00</p>
+              <p class="text-muted mb-0">Sáb: 10:00 - 14:00</p>
+            </div>
+          </div>
+
+          <div class="social-box mt-4 pt-3 border-top">
+            <h6 class="fw-bold mb-3">Síguenos</h6>
+            <div class="d-flex gap-3">
+              <a
+                href="https://facebook.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-btn facebook"
+              >
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a
+                href="https://twitter.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-btn twitter"
+              >
+                <i class="fab fa-twitter"></i>
+              </a>
+              <a
+                href="https://instagram.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-btn instagram"
+              >
+                <i class="fab fa-instagram"></i>
+              </a>
+              <a
+                href="https://linkedin.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-btn linkedin"
+              >
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Column -->
+      <div class="col-lg-7">
+        <div class="contact-form-card">
+          <h3 class="fw-bold mb-4">Envíanos un mensaje</h3>
+
+          <div class="alert alert-success d-flex align-items-center" *ngIf="enviado">
+            <i class="fas fa-check-circle fa-lg me-3"></i>
+            <div><strong>¡Mensaje enviado!</strong> Nos pondremos en contacto contigo pronto.</div>
+          </div>
+
+          <div class="alert alert-danger d-flex align-items-center" *ngIf="error">
+            <i class="fas fa-exclamation-circle fa-lg me-3"></i>
+            <div><strong>Error al enviar.</strong> Inténtalo de nuevo más tarde.</div>
+          </div>
+
+          <form [formGroup]="contactoForm" (ngSubmit)="enviarFormulario()" *ngIf="!enviado">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="nombre" class="form-label fw-semibold">Nombre</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0"
+                    ><i class="fas fa-user text-muted"></i
+                  ></span>
+                  <input
+                    id="nombre"
+                    type="text"
+                    class="form-control border-start-0"
+                    formControlName="nombre"
+                    placeholder="Tu nombre"
+                    [class.is-invalid]="
+                      contactoForm.get('nombre')?.invalid && contactoForm.get('nombre')?.touched
+                    "
+                  />
+                </div>
+                <div
+                  class="invalid-feedback d-block"
+                  *ngIf="
+                    contactoForm.get('nombre')?.errors?.['required'] &&
+                    contactoForm.get('nombre')?.touched
+                  "
+                >
+                  El nombre es obligatorio.
+                </div>
+                <div
+                  class="invalid-feedback d-block"
+                  *ngIf="
+                    contactoForm.get('nombre')?.errors?.['minlength'] &&
+                    contactoForm.get('nombre')?.touched
+                  "
+                >
+                  Mínimo 3 caracteres.
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label for="email" class="form-label fw-semibold">Email</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0"
+                    ><i class="fas fa-envelope text-muted"></i
+                  ></span>
+                  <input
+                    id="email"
+                    type="email"
+                    class="form-control border-start-0"
+                    formControlName="email"
+                    placeholder="tu@email.com"
+                    [class.is-invalid]="
+                      contactoForm.get('email')?.invalid && contactoForm.get('email')?.touched
+                    "
+                  />
+                </div>
+                <div
+                  class="invalid-feedback d-block"
+                  *ngIf="
+                    contactoForm.get('email')?.errors?.['required'] &&
+                    contactoForm.get('email')?.touched
+                  "
+                >
+                  El email es obligatorio.
+                </div>
+                <div
+                  class="invalid-feedback d-block"
+                  *ngIf="
+                    contactoForm.get('email')?.errors?.['email'] &&
+                    contactoForm.get('email')?.touched
+                  "
+                >
+                  Introduce un email válido.
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-3">
+              <label for="mensaje" class="form-label fw-semibold">Mensaje</label>
+              <div class="input-group">
+                <span class="input-group-text bg-light border-end-0 align-items-start pt-2"
+                  ><i class="fas fa-comment text-muted"></i
+                ></span>
+                <textarea
+                  id="mensaje"
+                  rows="4"
+                  class="form-control border-start-0"
+                  formControlName="mensaje"
+                  placeholder="¿En qué podemos ayudarte?"
+                  [class.is-invalid]="
+                    contactoForm.get('mensaje')?.invalid && contactoForm.get('mensaje')?.touched
+                  "
+                ></textarea>
+              </div>
+              <div
+                class="invalid-feedback d-block"
+                *ngIf="
+                  contactoForm.get('mensaje')?.errors?.['required'] &&
+                  contactoForm.get('mensaje')?.touched
+                "
+              >
+                El mensaje es obligatorio.
+              </div>
+              <div
+                class="invalid-feedback d-block"
+                *ngIf="
+                  contactoForm.get('mensaje')?.errors?.['minlength'] &&
+                  contactoForm.get('mensaje')?.touched
+                "
+              >
+                Mínimo 10 caracteres.
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              class="btn btn-primary w-100 btn-lg mt-4 shadow-sm"
+              [disabled]="enviando"
+            >
+              <span *ngIf="enviando" class="spinner-border spinner-border-sm me-2"></span>
+              <i *ngIf="!enviando" class="fas fa-paper-plane me-2"></i>
+              {{ enviando ? 'Enviando...' : 'Enviar mensaje' }}
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact-map-section">
+  <div class="map-placeholder">
+    <div class="map-overlay text-center text-white">
+      <i class="fas fa-map-marked-alt fa-3x mb-3"></i>
+      <h4 class="fw-bold">TechSolutions Madrid</h4>
+      <p class="mb-0">Calle Tecnología 123, 28001 Madrid</p>
+    </div>
+  </div>
+</section>
