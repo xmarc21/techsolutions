@@ -88,17 +88,24 @@
               </div>
             </div>
 
+            <div class="mb-4">
+              <div class="form-check">
+                <input
+                  type="checkbox"
+                  class="form-check-input"
+                  id="noTengoCuenta"
+                  (change)="goToRegister($event)"
+                />
+                <label class="form-check-label" for="noTengoCuenta">
+                  ¿No tienes cuenta? <a routerLink="/register" class="text-primary">Regístrate</a>
+                </label>
+              </div>
+            </div>
+
             <button type="submit" class="btn btn-primary w-100 btn-lg shadow-sm">
               <i class="fas fa-sign-in-alt me-2"></i>Entrar
             </button>
           </form>
-
-          <div class="auth-footer text-center mt-4">
-            <p class="mb-0">
-              ¿No tienes cuenta?
-              <a routerLink="/register" class="text-primary fw-semibold">Regístrate</a>
-            </p>
-          </div>
         </div>
       </div>
     </div>

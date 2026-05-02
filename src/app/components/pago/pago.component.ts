@@ -18,19 +18,26 @@ export class PagoComponent implements OnInit {
   pagoForm;
   submitted = false;
   pagoExitoso = false;
+  metodoPago: 'tarjeta' | 'paypal' | 'transferencia' = 'tarjeta';
 
   constructor(
     private fb: FormBuilder,
     private productService: ProductService,
   ) {
     this.pagoForm = this.fb.group({
+      // Payment fields
       titular: ['', [Validators.required, Validators.minLength(3)]],
       numeroTarjeta: ['', [Validators.required, Validators.pattern(/^[0-9]{16}$/)]],
       fechaExp: ['', [Validators.required, Validators.pattern(/^(0[1-9]|1[0-2])\/\d{2}$/)]],
       cvv: ['', [Validators.required, Validators.pattern(/^[0-9]{3}$/)]],
+      // Shipping fields
+      nombreEnvio: ['', Validators.required],
+      apellidos: ['', Validators.required],
+      telefono: ['', [Validators.required, Validators.pattern(/^\+?[0-9]{9,12}$/)]],
       direccion: ['', Validators.required],
       ciudad: ['', Validators.required],
       codigoPostal: ['', [Validators.required, Validators.pattern(/^[0-9]{5}$/)]],
+      notas: [''],
     });
   }
 
@@ -39,6 +46,10 @@ export class PagoComponent implements OnInit {
       this.cartItems = items;
       this.total = this.productService.getCartTotal();
     });
+  }
+
+  seleccionarMetodoPago(metodo: 'tarjeta' | 'paypal' | 'transferencia') {
+    this.metodoPago = metodo;
   }
 
   onSubmit() {

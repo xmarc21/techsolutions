@@ -2,7 +2,7 @@
   <div class="container">
     <div class="text-center mb-5">
       <h1 class="fw-bold">Finalizar Compra</h1>
-      <p class="text-muted">Revisa tu pedido y completa los datos de pago</p>
+      <p class="text-muted">Revisa tu pedido y completa los datos de pago y envío</p>
     </div>
 
     <!-- Éxito -->
@@ -64,12 +64,52 @@
         </div>
       </div>
 
-      <!-- Formulario pago -->
+      <!-- Formularios -->
       <div class="col-lg-7">
-        <div class="card shadow-sm p-4">
-          <h4 class="fw-bold mb-3">Datos de pago</h4>
+        <!-- Métodos de pago -->
+        <div class="card shadow-sm p-4 mb-4">
+          <h4 class="fw-bold mb-3"><i class="fas fa-credit-card me-2"></i>Método de pago</h4>
 
-          <form [formGroup]="pagoForm" (ngSubmit)="onSubmit()">
+          <div class="payment-methods mb-4">
+            <div class="row g-3">
+              <div class="col-md-4">
+                <div
+                  class="payment-method-card"
+                  [class.active]="metodoPago === 'tarjeta'"
+                  (click)="seleccionarMetodoPago('tarjeta')"
+                >
+                  <i class="fas fa-credit-card fa-2x mb-2"></i>
+                  <h6 class="fw-bold">Tarjeta</h6>
+                  <small class="text-muted">Visa, Mastercard</small>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div
+                  class="payment-method-card"
+                  [class.active]="metodoPago === 'paypal'"
+                  (click)="seleccionarMetodoPago('paypal')"
+                >
+                  <i class="fab fa-paypal fa-2x mb-2"></i>
+                  <h6 class="fw-bold">PayPal</h6>
+                  <small class="text-muted">Pago seguro</small>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div
+                  class="payment-method-card"
+                  [class.active]="metodoPago === 'transferencia'"
+                  (click)="seleccionarMetodoPago('transferencia')"
+                >
+                  <i class="fas fa-university fa-2x mb-2"></i>
+                  <h6 class="fw-bold">Transferencia</h6>
+                  <small class="text-muted">Bizum/BS</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Formulario de pago por tarjeta -->
+          <div *ngIf="metodoPago === 'tarjeta'" [formGroup]="pagoForm">
             <div class="row g-3">
               <div class="col-12">
                 <label class="form-label">Titular de la tarjeta</label>
@@ -124,6 +164,71 @@
                 />
                 <div class="invalid-feedback">3 dígitos numéricos.</div>
               </div>
+            </div>
+          </div>
+
+          <!-- PayPal info -->
+          <div *ngIf="metodoPago === 'paypal'" class="alert alert-info">
+            <i class="fab fa-paypal me-2"></i>
+            Serás redirigido a PayPal para completar el pago de forma segura.
+          </div>
+
+          <!-- Transferencia info -->
+          <div *ngIf="metodoPago === 'transferencia'" class="alert alert-info">
+            <i class="fas fa-university me-2"></i>
+            <strong>Cuenta:</strong> ES12 3456 7890 1234 5678 9012<br />
+            <strong>Concepto:</strong> Tu número de pedido<br />
+            <small>Recibirás un email con los datos.</small>
+          </div>
+        </div>
+
+        <!-- Formulario de envío -->
+        <div class="card shadow-sm p-4">
+          <h4 class="fw-bold mb-3"><i class="fas fa-shipping-fast me-2"></i>Datos de envío</h4>
+
+          <form [formGroup]="pagoForm">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Nombre</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="nombreEnvio"
+                  placeholder="Tu nombre"
+                  [class.is-invalid]="
+                    pagoForm.get('nombreEnvio')?.invalid && pagoForm.get('nombreEnvio')?.touched
+                  "
+                />
+                <div class="invalid-feedback">El nombre es obligatorio.</div>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">Apellidos</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="apellidos"
+                  placeholder="Tus apellidos"
+                  [class.is-invalid]="
+                    pagoForm.get('apellidos')?.invalid && pagoForm.get('apellidos')?.touched
+                  "
+                />
+                <div class="invalid-feedback">Los apellidos son obligatorios.</div>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label">Teléfono</label>
+                <input
+                  type="tel"
+                  class="form-control"
+                  formControlName="telefono"
+                  placeholder="+34 600 123 456"
+                  [class.is-invalid]="
+                    pagoForm.get('telefono')?.invalid && pagoForm.get('telefono')?.touched
+                  "
+                />
+                <div class="invalid-feedback">El teléfono es obligatorio.</div>
+              </div>
 
               <div class="col-12">
                 <label class="form-label">Dirección</label>
@@ -139,7 +244,7 @@
                 <div class="invalid-feedback">La dirección es obligatoria.</div>
               </div>
 
-              <div class="col-6">
+              <div class="col-md-6">
                 <label class="form-label">Ciudad</label>
                 <input
                   type="text"
@@ -153,7 +258,7 @@
                 <div class="invalid-feedback">La ciudad es obligatoria.</div>
               </div>
 
-              <div class="col-6">
+              <div class="col-md-6">
                 <label class="form-label">Código Postal</label>
                 <input
                   type="text"
@@ -165,6 +270,16 @@
                   "
                 />
                 <div class="invalid-feedback">5 dígitos numéricos.</div>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label">Notas adicionales (opcional)</label>
+                <textarea
+                  class="form-control"
+                  formControlName="notas"
+                  rows="2"
+                  placeholder="Instrucciones especiales para la entrega..."
+                ></textarea>
               </div>
             </div>
 
