@@ -1,34 +1,42 @@
 import { Injectable } from '@angular/core';
-import { Observable, of, BehaviorSubject } from 'rxjs';
+import { BehaviorSubject, Observable } from 'rxjs';
+import { HttpClient } from '@angular/common/http';
 import { Product, CartItem } from '../models/product.model';
-import productsData from '../../../public/data/products.json';
 
 @Injectable({
   providedIn: 'root',
 })
 export class ProductService {
-  private products: Product[] = productsData as Product[];
+  private readonly productsUrl = '/data/products.json';
   private cartSubject = new BehaviorSubject<CartItem[]>([]);
   cart$ = this.cartSubject.asObservable();
 
+  constructor(private http: HttpClient) {}
+
   getProducts(): Observable<Product[]> {
-    return of(this.products);
+    return this.http.get<Product[]>(this.productsUrl);
   }
 
   getProductById(id: number): Observable<Product | undefined> {
     return new Observable((observer) => {
-      this.getProducts().subscribe((products) => {
-        observer.next(products.find((p) => p.id === id));
-        observer.complete();
+      this.getProducts().subscribe({
+        next: (products) => {
+          observer.next(products.find((p) => p.id === id));
+          observer.complete();
+        },
+        error: (err) => observer.error(err),
       });
     });
   }
 
   getFeaturedProducts(): Observable<Product[]> {
     return new Observable((observer) => {
-      this.getProducts().subscribe((products) => {
-        observer.next(products.filter((p) => p.destacado));
-        observer.complete();
+      this.getProducts().subscribe({
+        next: (products) => {
+          observer.next(products.filter((p) => p.destacado));
+          observer.complete();
+        },
+        error: (err) => observer.error(err),
       });
     });
   }

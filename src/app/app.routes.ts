@@ -47,5 +47,9 @@ export const routes: Routes = [
     loadComponent: () => import('./components/about/about.component').then((m) => m.AboutComponent),
   },
 
-  { path: '**', redirectTo: 'home' },
+  {
+    path: '**',
+    loadComponent: () =>
+      import('./components/not-found/not-found.component').then((m) => m.NotFoundComponent),
+  },
 ];
